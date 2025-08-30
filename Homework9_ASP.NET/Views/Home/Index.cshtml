@@ -1,0 +1,22 @@
+﻿@{
+    ViewBag.Title = "Выбор параметров";
+}
+
+<h2>Проект</h2>
+<p>Выберите размер матрицы и операцию:</p>
+
+@using (Html.BeginForm("Generate", "Home", FormMethod.Post))
+{
+    <label>Размер:</label>
+    @Html.DropDownList("size", new SelectList(new[] { 3, 6, 9 }))
+    <br />
+    <br />
+    <label>Операция:</label>
+    @Html.DropDownList("operation", new SelectList(new[] {
+        new {Value="Add",Text="Сложение"},
+        new {Value="Multiply",Text="Умножение"}
+    }, "Value", "Text"))
+    <br />
+    <br />
+    <input type="submit" value="Далее" />
+}

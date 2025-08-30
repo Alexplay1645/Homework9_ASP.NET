@@ -1,0 +1,45 @@
+﻿@model MatrixApp.Models.MatrixViewModel
+@{
+    ViewBag.Title = "Ввод матриц";
+}
+
+<h2>Введите значения матриц @Model.Size x @Model.Size</h2>
+
+@using (Html.BeginForm("Calculate", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.Size)
+    @Html.HiddenFor(m => m.Operation)
+
+    <h3>Матрица A</h3>
+    <table border="1">
+        @for (int i = 0; i < Model.Size; i++)
+        {
+            <tr>
+                @for (int j = 0; j < Model.Size; j++)
+                {
+                    <td>
+                        @Html.TextBoxFor(m => m.MatrixA[i][j], new { style = "width:50px;" })
+                    </td>
+                }
+            </tr>
+        }
+    </table>
+
+    <h3>Матрица B</h3>
+    <table border="1">
+        @for (int i = 0; i < Model.Size; i++)
+        {
+            <tr>
+                @for (int j = 0; j < Model.Size; j++)
+                {
+                    <td>
+                        @Html.TextBoxFor(m => m.MatrixB[i][j], new { style = "width:50px;" })
+                    </td>
+                }
+            </tr>
+        }
+    </table>
+
+    <br />
+    <input type="submit" value="Вычислить" />
+}

@@ -1,0 +1,48 @@
+﻿@model MatrixApp.Models.MatrixViewModel
+@{
+    ViewBag.Title = "Результат";
+}
+
+<h2>Решение</h2>
+
+<table style="display:inline-block; margin:10px;" border="1">
+    @for (int i = 0; i < Model.Size; i++)
+    {
+        <tr>
+            @for (int j = 0; j < Model.Size; j++)
+            {
+                <td>@Model.MatrixA[i][j]</td>
+            }
+        </tr>
+    }
+</table>
+
+<span style="font-size:24px; margin:10px;">
+    @(Model.Operation == "Add" ? "+" : "×")
+</span>
+
+<table style="display:inline-block; margin:10px;" border="1">
+    @for (int i = 0; i < Model.Size; i++)
+    {
+        <tr>
+            @for (int j = 0; j < Model.Size; j++)
+            {
+                <td>@Model.MatrixB[i][j]</td>
+            }
+        </tr>
+    }
+</table>
+
+<span style="font-size:24px; margin:10px;">=</span>
+
+<table style="display:inline-block; margin:10px;" border="1">
+    @for (int i = 0; i < Model.Size; i++)
+    {
+        <tr>
+            @for (int j = 0; j < Model.Size; j++)
+            {
+                <td>@Model.Result[i][j]</td>
+            }
+        </tr>
+    }
+</table>
